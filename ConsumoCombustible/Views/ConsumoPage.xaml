@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ConsumoCombustible.ViewModels"
+             x:Class="ConsumoCombustible.Views.ConsumoPage"
+             x:DataType="vm:ConsumoViewModel"
+             Title="Consumo de combustible">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="14" MaximumWidthRequest="500">
+
+            <Label Text="Consumo de combustible"
+                   FontSize="26"
+                   FontAttributes="Bold" />
+
+            <Label Text="Ingresa los kilómetros recorridos y los litros consumidos (deben ser mayores que cero, se aceptan decimales)." />
+
+            <Entry Placeholder="Kilómetros recorridos"
+                   Keyboard="Numeric"
+                   Text="{Binding Kilometros}" />
+
+            <Entry Placeholder="Litros consumidos"
+                   Keyboard="Numeric"
+                   Text="{Binding Litros}" />
+
+            <Button Text="Calcular rendimiento"
+                    Command="{Binding CalcularCommand}" />
+
+            <!-- Mensaje de error -->
+            <Label Text="{Binding MensajeError}"
+                   IsVisible="{Binding TieneError}"
+                   TextColor="Red"
+                   FontAttributes="Bold" />
+
+            <!-- Resultados -->
+            <VerticalStackLayout IsVisible="{Binding TieneResultado}" Spacing="6">
+                <Label Text="{Binding Rendimiento, StringFormat='Rendimiento: {0} km/L'}"
+                       FontSize="22"
+                       FontAttributes="Bold" />
+                <Label Text="{Binding Nivel, StringFormat='Nivel: {0}'}"
+                       FontSize="22"
+                       FontAttributes="Bold" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
